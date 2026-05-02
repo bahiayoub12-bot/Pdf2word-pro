@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مجرة أدوات PDF</title>
+    <style>
+        /* إعدادات عامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #050510;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* لمنع ظهور أشرطة التمرير بسبب المجرة */
+        }
+
+        /* لوحة الرسم للمجرة (الخلفية) */
+        #galaxyCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            /* تأثير سديم خفيف خلف النجوم */
+            background: radial-gradient(circle at center, #1a0b2e 0%, #050510 100%);
+        }
+
+        /* الحاوية الزجاجية الشفافة */
+        .glass-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 40px;
+            width: 90%;
+            max-width: 1000px;
+            text-align: center;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 
+                        inset 0 0 20px rgba(255, 255, 255, 0.05);
+            z-index: 1;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to left, #fff, #a2d2ff, #b5838d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(162, 210, 255, 0.3);
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            color: #d1d1e0;
+            margin-bottom: 40px;
+        }
+
+        /* شبكة الأزرار */
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* تصميم الأزرار الزجاجية */
+        .glass-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: bold;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* تأثير اللمعان داخل الزر */
+        .glass-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: skewX(-25deg);
+            transition: all 0.7s ease;
+        }
+
+        /* التفاعل عند تمرير الماوس */
+        .glass-btn:hover {
+            transform: translateY(-10px) scale(1.02);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(162, 210, 255, 0.5);
+            box-shadow: 0 15px 25px rgba(162, 210, 255, 0.2), 
+                        0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .glass-btn:hover::before {
+            left: 200%;
+        }
+
+        .icon {
+            font-size: 1.5rem;
+        }
+
+        /* استجابة الشاشات الصغيرة */
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .glass-container { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- خلفية المجرة -->
+    <canvas id="galaxyCanvas"></canvas>
+
+    <!-- الواجهة الزجاجية -->
+    <div class="glass-container">
+        <h1>بوابة أدوات الـ PDF</h1>
+        <p class="subtitle">اختر أداتك وانطلق في فضاء الإبداع والإنتاجية</p>
+        
+        <div class="buttons-grid">
+            <a href="https://tools.pdf24.org/ar/pdf-to-powerpoint#s=1777720742816" target="_blank" class="glass-btn">
+                <span class="icon">🔄</span>
+                PDF24 (إلى بوربوينت)
+            </a>
+            
+            <a href="https://arpdf.com/?page=2#pagination-nav" target="_blank" class="glass-btn">
+                <span class="icon">📄</span>
+                ARPDF
+            </a>
+            
+            <a href="https://www.pdfgear.com/ar/online-tools/" target="_blank" class="glass-btn">
+                <span class="icon">⚙️</span>
+                PDFGear
+            </a>
+            
+            <a href="https://www.ilovepdf.com/ar/pdf_to_powerpoint" target="_blank" class="glass-btn">
+                <span class="icon">❤️</span>
+                iLovePDF
+            </a>
+            
+            <a href="https://smallpdf.com/ar" target="_blank" class="glass-btn">
+                <span class="icon">🗜️</span>
+                SmallPDF
+            </a>
+            
+            <a href="https://www.sejda.com/ar/pdf-editor" target="_blank" class="glass-btn">
+                <span class="icon">✏️</span>
+                Sejda (محرر PDF)
+            </a>
+        </div>
+    </div>
+
+    <!-- كود الجافاسكربت لإنشاء مجرة درب التبانة التفاعلية -->
+    <script>
+        const canvas = document.getElementById('galaxyCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        let stars = [];
+
+        // ضبط حجم الشاشة
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // فئة النجم
+        class Star {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                // توليد إحداثيات قطبية لإنشاء شكل مجرة حلزونية
+                const angle = Math.random() * Math.PI * 2;
+                const radius = Math.random() * (Math.max(width, height) / 1.5);
+                
+                // إعطاء النجوم شكل أذرع المجرة
+                const armOffset = (angle * 3) % (Math.PI * 2);
+                const spiralFactor = radius * 0.05;
+                
+                this.x = width / 2 + Math.cos(angle + spiralFactor) * radius;
+                this.y = height / 2 + Math.sin(angle + spiralFactor) * radius;
+                
+                this.size = Math.random() * 2;
+                this.baseAlpha = Math.random() * 0.8 + 0.2;
+                this.alpha = this.baseAlpha;
+                
+                // سرعة الدوران
+                this.speed = (Math.random() * 0.002) + 0.0005;
+                this.angle = Math.atan2(this.y - height / 2, this.x - width / 2);
+                this.distance = Math.sqrt((this.x - width / 2) ** 2 + (this.y - height / 2) ** 2);
+                
+                // ألوان النجوم (أزرق، وردي، أبيض)
+                const colors = ['#ffffff', '#a2d2ff', '#b5838d', '#ffc8dd'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+
+            update() {
+                // تحديث الزاوية لتدور النجوم حول المركز
+                this.angle += this.speed;
+                this.x = width / 2 + Math.cos(this.angle) * this.distance;
+                this.y = height / 2 + Math.sin(this.angle) * this.distance;
+
+                // وميض النجوم
+                this.alpha = this.baseAlpha + Math.sin(Date.now() * 0.001 * this.speed * 1000) * 0.3;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = Math.max(0, Math.min(1, this.alpha));
+                ctx.fill();
+            }
+        }
+
+        // إنشاء النجوم
+        function initStars() {
+            stars = [];
+            // عدد النجوم يعتمد على حجم الشاشة
+            const numStars = Math.floor((width * height) / 1500);
+            for (let i = 0; i < numStars; i++) {
+                stars.push(new Star());
+            }
+        }
+        initStars();
+        window.addEventListener('resize', initStars);
+
+        // حلقة الحركة (Animation Loop)
+        function animate() {
+            // مسح الشاشة مع ترك أثر خفيف للحركة
+            ctx.fillStyle = 'rgba(5, 5, 16, 0.2)';
+            ctx.fillRect(0, 0, width, height);
+
+            // رسم وتحديث النجوم
+            stars.forEach(star => {
+                star.update();
+                star.draw();
+            });
+
+            // رسم مركز المجرة (توهج)
+            const gradient = ctx.createRadialGradient(width/2, height/2, 0, width/2, height/2, 300);
+            gradient.addColorStop(0, 'rgba(162, 210, 255, 0.05)');
+            gradient.addColorStop(1, 'transparent');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, width, height);
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        // تفاعل المجرة مع حركة الماوس
+        window.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX - width / 2;
+            const mouseY = e.clientY - height / 2;
+            
+            stars.forEach(star => {
+                // تأثير بسيط لإزاحة النجوم بناءً على حركة الماوس
+                star.x -= mouseX * 0.0001 * star.distance;
+                star.y -= mouseY * 0.0001 * star.distance;
+            });
+        });
+    </script>
+</body>
+</html>
